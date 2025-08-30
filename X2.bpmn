@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:definitions xmlns:ns0="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:ns2="http://camunda.org/schema/zeebe/1.0" xmlns:ns4="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:ns5="http://www.omg.org/spec/DD/20100524/DC" xmlns:ns6="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns1="http://camunda.org/schema/modeler/1.0" id="Definitions_03d36h9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.38.1" ns1:executionPlatform="Camunda Cloud" ns1:executionPlatformVersion="8.7.0">
+  <ns0:message id="msgFinalPayment" name="Оплата финального счёта">
+    <ns0:extensionElements>
+      <ns2:subscription correlationKey="=orderId" />
+    </ns0:extensionElements>
+  </ns0:message>
+  <ns0:message id="msgReviewResponse" name="Ответ клиента по ревью">
+    <ns0:extensionElements>
+      <ns2:subscription correlationKey="=OrderId" />
+    </ns0:extensionElements>
+  </ns0:message>
+  <ns0:message id="msgAdvancePaid" name="Подтверждение оплаты аванса">
+    <ns0:extensionElements>
+      <ns2:subscription correlationKey="=orderId" />
+    </ns0:extensionElements>
+  </ns0:message>
+  <ns0:message id="msgClientOrder" name="Заказ клиента" />
+  <ns0:message id="msgClientRequest" name="Заявка клиента" />
+  <ns0:collaboration id="Collaboration_1f4tzt5">
+    <ns0:participant id="Participant_0lhv7y9" name="Компания ХХХ" processRef="Process_0ut1luj" />
+    <ns0:participant id="Participant_0vlrkr0" name="Клиент" />
+    <ns0:messageFlow id="Flow_11lldsc" name="" sourceRef="Participant_0vlrkr0" targetRef="Start_Request" />
+    <ns0:messageFlow id="Flow_1offbjk" sourceRef="Activity_09hhqpq" targetRef="Participant_0vlrkr0" />
+    <ns0:messageFlow id="Flow_0rqinhi" sourceRef="Activity_03ldfzo" targetRef="Participant_0vlrkr0" />
+    <ns0:messageFlow id="Flow_0633zia" sourceRef="Participant_0vlrkr0" targetRef="Start_Order" />
+    <ns0:messageFlow id="Flow_0ztaaw5" sourceRef="Activity_1iaz7n9" targetRef="Participant_0vlrkr0" />
+    <ns0:messageFlow id="Flow_15ddujg" sourceRef="Activity_1uoztg7" targetRef="Participant_0vlrkr0" />
+    <ns0:messageFlow id="Flow_1vhybhz" sourceRef="Activity_1rfk4vw" targetRef="Participant_0vlrkr0" />
+    <ns0:messageFlow id="Flow_0bpyr8m" sourceRef="Participant_0vlrkr0" targetRef="Activity_0vryu47" />
+    <ns0:messageFlow id="Flow_07lqxm5" sourceRef="Participant_0vlrkr0" targetRef="Activity_0ae50o8" />
+    <ns0:messageFlow id="Flow_1xgvgbx" sourceRef="Participant_0vlrkr0" targetRef="Activity_04t9gt7" />
+  </ns0:collaboration>
+  <ns0:process id="Process_0ut1luj" name="Компания: Заказ на индивидуальный чертёж" isExecutable="true">
+    <ns0:laneSet id="LaneSet_195czqq">
+      <ns0:lane id="Lane_0e2tnln" name="Коммерческий отдел">
+        <ns0:flowNodeRef>Event_17ajr5e</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_11xq468</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_03ldfzo</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1ib0k9l</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_09hhqpq</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Event_012pcgh</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Event_1apjael</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_0vryu47</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_18swdp3</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Event_1wgs9vf</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1rfk4vw</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Event_15f2spi</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Start_Request</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Start_Order</ns0:flowNodeRef>
+      </ns0:lane>
+      <ns0:lane id="Lane_1wyai9v" name="Конструкторский отдел">
+        <ns0:flowNodeRef>Event_1n9ydzq</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1iaz7n9</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1r1dhua</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_17fdul2</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1aaqv6d</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_0ae50o8</ns0:flowNodeRef>
+        <ns0:childLaneSet id="LaneSet_1l15l7j" />
+      </ns0:lane>
+      <ns0:lane id="Lane_0gx0muy" name="Бухгалтерия">
+        <ns0:flowNodeRef>Activity_1eq44wj</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Event_1k6uhk9</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_1uoztg7</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Activity_04t9gt7</ns0:flowNodeRef>
+      </ns0:lane>
+    </ns0:laneSet>
+    <ns0:intermediateCatchEvent id="Event_012pcgh" name="3 дня ожидать подтверждение оплаты">
+      <ns0:incoming>Flow_0dhrl1s</ns0:incoming>
+      <ns0:outgoing>Flow_1t9br9y</ns0:outgoing>
+      <ns0:outgoing>Flow_09d2efv</ns0:outgoing>
+      <ns0:timerEventDefinition id="TimerEventDefinition_0spgmbi">
+        <ns0:timeDuration xsi:type="ns0:tFormalExpression">P3D</ns0:timeDuration>
+      </ns0:timerEventDefinition>
+    </ns0:intermediateCatchEvent>
+    <ns0:sequenceFlow id="Flow_07olcvz" sourceRef="Activity_1rfk4vw" targetRef="Event_15f2spi" />
+    <ns0:sequenceFlow id="Flow_09d2efv" sourceRef="Event_012pcgh" targetRef="Activity_0vryu47" />
+    <ns0:sequenceFlow id="Flow_0dhrl1s" sourceRef="Activity_09hhqpq" targetRef="Event_012pcgh" />
+    <ns0:sequenceFlow id="Flow_0narn88" sourceRef="Activity_04t9gt7" targetRef="Activity_1rfk4vw" />
+    <ns0:sequenceFlow id="Flow_0o0ftpn" sourceRef="Activity_1ib0k9l" targetRef="Activity_1eq44wj" />
+    <ns0:sequenceFlow id="Flow_0sg57r8" sourceRef="Activity_1uoztg7" targetRef="Event_1k6uhk9" />
+    <ns0:sequenceFlow id="Flow_13q519r" sourceRef="Activity_0ae50o8" targetRef="Activity_1aaqv6d" />
+    <ns0:sequenceFlow id="Flow_15ulkwo" sourceRef="Activity_17fdul2" targetRef="Activity_1uoztg7" />
+    <ns0:sequenceFlow id="Flow_16x3gci" sourceRef="Activity_1iaz7n9" targetRef="Event_1n9ydzq" />
+    <ns0:sequenceFlow id="Flow_17vjiur" sourceRef="Activity_11xq468" targetRef="Event_17ajr5e" />
+    <ns0:sequenceFlow id="Flow_1bjjzgh" sourceRef="Activity_0vryu47" targetRef="Activity_1r1dhua" />
+    <ns0:sequenceFlow id="Flow_1igjccj" sourceRef="Event_1n9ydzq" targetRef="Activity_0ae50o8" />
+    <ns0:sequenceFlow id="Flow_1iltq71" sourceRef="Event_1k6uhk9" targetRef="Activity_04t9gt7" />
+    <ns0:sequenceFlow id="Flow_1jnzhe8" sourceRef="Activity_18swdp3" targetRef="Event_1wgs9vf" />
+    <ns0:sequenceFlow id="Flow_1k78jlg" sourceRef="Activity_1r1dhua" targetRef="Activity_1iaz7n9" />
+    <ns0:sequenceFlow id="Flow_1nmg70v" sourceRef="Activity_1eq44wj" targetRef="Activity_09hhqpq" />
+    <ns0:sequenceFlow id="Flow_1o2cfsb" sourceRef="Activity_1aaqv6d" targetRef="Activity_17fdul2" />
+    <ns0:sequenceFlow id="Flow_1t9br9y" sourceRef="Event_012pcgh" targetRef="Event_1apjael" />
+    <ns0:sequenceFlow id="SF_Start_Order_to_Activity_1ib0k9l" sourceRef="Start_Order" targetRef="Activity_1ib0k9l" />
+    <ns0:sequenceFlow id="SF_Start_Request_to_Activity_03ldfzo" sourceRef="Start_Request" targetRef="Activity_03ldfzo" />
+    <ns0:task id="Activity_1aaqv6d" name="Внести правки в КД">
+      <ns0:incoming>Flow_13q519r</ns0:incoming>
+      <ns0:outgoing>Flow_1o2cfsb</ns0:outgoing>
+    </ns0:task>
+    <ns0:endEvent id="Event_15f2spi" name="Задача выполнена успешно">
+      <ns0:incoming>Flow_07olcvz</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:sequenceFlow id="Flow_0jnnjoh" name="Клиент не отвечает" sourceRef="Event_1n9ydzq" targetRef="Activity_11xq468" />
+    <ns0:endEvent id="Event_17ajr5e" name="Клиент недоволен черновиком, закрыть задачу">
+      <ns0:incoming>Flow_17vjiur</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:task id="Activity_03ldfzo" name="Консультация и оценка трудоемкости" />
+    <ns0:manualTask id="Activity_1r1dhua" name="Обсудить задачу с клиентом и разработать черновик КД">
+      <ns0:incoming>Flow_1bjjzgh</ns0:incoming>
+      <ns0:outgoing>Flow_1k78jlg</ns0:outgoing>
+    </ns0:manualTask>
+    <ns0:intermediateCatchEvent id="Event_1n9ydzq" name="Ожидать 3 дня">
+      <ns0:incoming>Flow_16x3gci</ns0:incoming>
+      <ns0:outgoing>Flow_0jnnjoh</ns0:outgoing>
+      <ns0:outgoing>Flow_1igjccj</ns0:outgoing>
+      <ns0:timerEventDefinition id="TimerEventDefinition_08np25u">
+        <ns0:timeDuration xsi:type="ns0:tFormalExpression">P3D</ns0:timeDuration>
+      </ns0:timerEventDefinition>
+    </ns0:intermediateCatchEvent>
+    <ns0:intermediateCatchEvent id="Event_1k6uhk9" name="Ожидать оплату 7 дней">
+      <ns0:incoming>Flow_0sg57r8</ns0:incoming>
+      <ns0:outgoing>Flow_1lz96ds</ns0:outgoing>
+      <ns0:outgoing>Flow_1iltq71</ns0:outgoing>
+      <ns0:timerEventDefinition id="TimerEventDefinition_0gvdqyc">
+        <ns0:timeDuration xsi:type="ns0:tFormalExpression">P7D</ns0:timeDuration>
+      </ns0:timerEventDefinition>
+    </ns0:intermediateCatchEvent>
+    <ns0:endEvent id="Event_1wgs9vf" name="Оплата не поступила">
+      <ns0:incoming>Flow_1jnzhe8</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:sequenceFlow id="Flow_1lz96ds" name="Оплата не поступила" sourceRef="Event_1k6uhk9" targetRef="Activity_18swdp3" />
+    <ns0:task id="Activity_1ib0k9l" name="Открыть новую задачу">
+      <ns0:outgoing>Flow_0o0ftpn</ns0:outgoing>
+    </ns0:task>
+    <ns0:sendTask id="Activity_1rfk4vw" name="Отправить клиенту финальный пакет КД">
+      <ns0:extensionElements>
+        <ns2:taskDefinition type="mail" />
+      </ns0:extensionElements>
+      <ns0:incoming>Flow_0narn88</ns0:incoming>
+      <ns0:outgoing>Flow_07olcvz</ns0:outgoing>
+    </ns0:sendTask>
+    <ns0:sendTask id="Activity_09hhqpq" name="Отправить КП и счёт">
+      <ns0:extensionElements>
+        <ns2:taskDefinition type="mail" />
+      </ns0:extensionElements>
+      <ns0:incoming>Flow_1nmg70v</ns0:incoming>
+      <ns0:outgoing>Flow_0dhrl1s</ns0:outgoing>
+    </ns0:sendTask>
+    <ns0:sendTask id="Activity_1uoztg7" name="Отправить финальный счёт">
+      <ns0:extensionElements>
+        <ns2:taskDefinition type="mail" />
+      </ns0:extensionElements>
+      <ns0:incoming>Flow_15ulkwo</ns0:incoming>
+      <ns0:outgoing>Flow_0sg57r8</ns0:outgoing>
+    </ns0:sendTask>
+    <ns0:sendTask id="Activity_1iaz7n9" name="Отправить черновик КД клиенту">
+      <ns0:extensionElements>
+        <ns2:taskDefinition type="mail" />
+      </ns0:extensionElements>
+      <ns0:incoming>Flow_1k78jlg</ns0:incoming>
+      <ns0:outgoing>Flow_16x3gci</ns0:outgoing>
+    </ns0:sendTask>
+    <ns0:endEvent id="Event_1apjael" name="Подтверждение оплаты не поступило, закрыть задачу">
+      <ns0:incoming>Flow_1t9br9y</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:startEvent id="Start_Order" name="Получен заказ">
+      <ns0:messageEventDefinition messageRef="msgClientOrder" />
+    </ns0:startEvent>
+    <ns0:startEvent id="Start_Request" name="Получена заявка">
+      <ns0:messageEventDefinition messageRef="msgClientRequest" />
+    </ns0:startEvent>
+    <ns0:receiveTask id="Activity_0ae50o8" name="Получена обратная связь от клиента" messageRef="msgReviewResponse">
+      <ns0:incoming>Flow_1igjccj</ns0:incoming>
+      <ns0:outgoing>Flow_13q519r</ns0:outgoing>
+    </ns0:receiveTask>
+    <ns0:receiveTask id="Activity_0vryu47" name="Получено подтверждение оплаты аванса" messageRef="msgAdvancePaid">
+      <ns0:incoming>Flow_09d2efv</ns0:incoming>
+      <ns0:outgoing>Flow_1bjjzgh</ns0:outgoing>
+    </ns0:receiveTask>
+    <ns0:receiveTask id="Activity_04t9gt7" name="Поступила оплата финального счёта" messageRef="msgFinalPayment">
+      <ns0:incoming>Flow_1iltq71</ns0:incoming>
+      <ns0:outgoing>Flow_0narn88</ns0:outgoing>
+    </ns0:receiveTask>
+    <ns0:manualTask id="Activity_18swdp3" name="Связаться с клиентом">
+      <ns0:incoming>Flow_1lz96ds</ns0:incoming>
+      <ns0:outgoing>Flow_1jnzhe8</ns0:outgoing>
+    </ns0:manualTask>
+    <ns0:manualTask id="Activity_11xq468" name="Связаться с клиентом, обсудить задачу">
+      <ns0:incoming>Flow_0jnnjoh</ns0:incoming>
+      <ns0:outgoing>Flow_17vjiur</ns0:outgoing>
+    </ns0:manualTask>
+    <ns0:task id="Activity_1eq44wj" name="Сформировать счёт на аванс">
+      <ns0:incoming>Flow_0o0ftpn</ns0:incoming>
+      <ns0:outgoing>Flow_1nmg70v</ns0:outgoing>
+    </ns0:task>
+    <ns0:task id="Activity_17fdul2" name="Сформировать финальный пакет КД">
+      <ns0:incoming>Flow_1o2cfsb</ns0:incoming>
+      <ns0:outgoing>Flow_15ulkwo</ns0:outgoing>
+    </ns0:task>
+  </ns0:process>
+  <ns4:BPMNDiagram id="BPMNDiagram_1">
+    <ns4:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1f4tzt5">
+      <ns4:BPMNShape id="Participant_0lhv7y9_di" bpmnElement="Participant_0lhv7y9" isHorizontal="true">
+        <ns5:Bounds x="160" y="230" width="2970" height="500" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Lane_0gx0muy_di" bpmnElement="Lane_0gx0muy" isHorizontal="true">
+        <ns5:Bounds x="190" y="590" width="2940" height="140" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Lane_1wyai9v_di" bpmnElement="Lane_1wyai9v" isHorizontal="true">
+        <ns5:Bounds x="190" y="440" width="2940" height="150" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Lane_0e2tnln_di" bpmnElement="Lane_0e2tnln" isHorizontal="true">
+        <ns5:Bounds x="190" y="230" width="2940" height="210" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_0yuw6yl_di" bpmnElement="Event_012pcgh">
+        <ns5:Bounds x="1122" y="352" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="1100" y="395" width="80" height="40" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1aaqv6d_di" bpmnElement="Activity_1aaqv6d">
+        <ns5:Bounds x="1950" y="470" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_1qhgh8m_di" bpmnElement="Event_15f2spi">
+        <ns5:Bounds x="2962" y="262" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="3011" y="260" width="57" height="40" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_17ajr5e_di" bpmnElement="Event_17ajr5e">
+        <ns5:Bounds x="1692" y="262" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="1730" y="253" width="79" height="53" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_03ldfzo_di" bpmnElement="Activity_03ldfzo">
+        <ns5:Bounds x="430" y="330" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_0lj21n4_di" bpmnElement="Activity_1r1dhua">
+        <ns5:Bounds x="1330" y="470" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_1bftk1i_di" bpmnElement="Event_1n9ydzq">
+        <ns5:Bounds x="1612" y="492" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="1592" y="535" width="76" height="14" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_1pxv9aa_di" bpmnElement="Event_1k6uhk9">
+        <ns5:Bounds x="2422" y="642" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="2398" y="685" width="84" height="27" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_1wgs9vf_di" bpmnElement="Event_1wgs9vf">
+        <ns5:Bounds x="2522" y="262" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="2453" y="266" width="54" height="27" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1ib0k9l_di" bpmnElement="Activity_1ib0k9l">
+        <ns5:Bounds x="740" y="330" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_0wcbj8q_di" bpmnElement="Activity_1rfk4vw">
+        <ns5:Bounds x="2750" y="330" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1aklkjw_di" bpmnElement="Activity_09hhqpq">
+        <ns5:Bounds x="970" y="330" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_14bnkeg_di" bpmnElement="Activity_1uoztg7">
+        <ns5:Bounds x="2240" y="620" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1b64oel_di" bpmnElement="Activity_1iaz7n9">
+        <ns5:Bounds x="1470" y="470" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Event_1apjael_di" bpmnElement="Event_1apjael">
+        <ns5:Bounds x="1122" y="262" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="1160" y="253" width="82" height="53" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Start_Order_di" bpmnElement="Start_Order">
+        <ns5:Bounds x="632" y="352" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="613" y="388" width="75" height="14" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Start_Request_di" bpmnElement="Start_Request">
+        <ns5:Bounds x="322" y="352" width="36" height="36" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="297" y="388" width="88" height="14" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_0epmua7_di" bpmnElement="Activity_0ae50o8">
+        <ns5:Bounds x="1810" y="470" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1is5c0l_di" bpmnElement="Activity_0vryu47">
+        <ns5:Bounds x="1210" y="330" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1fov4q0_di" bpmnElement="Activity_04t9gt7">
+        <ns5:Bounds x="2610" y="620" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_0g0fxgh_di" bpmnElement="Activity_18swdp3">
+        <ns5:Bounds x="2490" y="330" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_15lfyf8_di" bpmnElement="Activity_11xq468">
+        <ns5:Bounds x="1660" y="330" width="100" height="80" />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_1eq44wj_di" bpmnElement="Activity_1eq44wj">
+        <ns5:Bounds x="860" y="620" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNShape id="Activity_17fdul2_di" bpmnElement="Activity_17fdul2">
+        <ns5:Bounds x="2090" y="470" width="100" height="80" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNEdge id="Flow_07olcvz_di" bpmnElement="Flow_07olcvz">
+        <ns6:waypoint x="2850" y="370" />
+        <ns6:waypoint x="2980" y="370" />
+        <ns6:waypoint x="2980" y="298" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_09d2efv_di" bpmnElement="Flow_09d2efv">
+        <ns6:waypoint x="1158" y="370" />
+        <ns6:waypoint x="1210" y="370" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0dhrl1s_di" bpmnElement="Flow_0dhrl1s">
+        <ns6:waypoint x="1070" y="370" />
+        <ns6:waypoint x="1122" y="370" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0narn88_di" bpmnElement="Flow_0narn88">
+        <ns6:waypoint x="2710" y="660" />
+        <ns6:waypoint x="2800" y="660" />
+        <ns6:waypoint x="2800" y="410" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0o0ftpn_di" bpmnElement="Flow_0o0ftpn">
+        <ns6:waypoint x="790" y="410" />
+        <ns6:waypoint x="790" y="660" />
+        <ns6:waypoint x="860" y="660" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0sg57r8_di" bpmnElement="Flow_0sg57r8">
+        <ns6:waypoint x="2340" y="660" />
+        <ns6:waypoint x="2422" y="660" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_13q519r_di" bpmnElement="Flow_13q519r">
+        <ns6:waypoint x="1910" y="510" />
+        <ns6:waypoint x="1950" y="510" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_15ulkwo_di" bpmnElement="Flow_15ulkwo">
+        <ns6:waypoint x="2140" y="550" />
+        <ns6:waypoint x="2140" y="660" />
+        <ns6:waypoint x="2240" y="660" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_16x3gci_di" bpmnElement="Flow_16x3gci">
+        <ns6:waypoint x="1570" y="510" />
+        <ns6:waypoint x="1612" y="510" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_17vjiur_di" bpmnElement="Flow_17vjiur">
+        <ns6:waypoint x="1710" y="330" />
+        <ns6:waypoint x="1710" y="298" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1bjjzgh_di" bpmnElement="Flow_1bjjzgh">
+        <ns6:waypoint x="1310" y="370" />
+        <ns6:waypoint x="1380" y="370" />
+        <ns6:waypoint x="1380" y="470" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1igjccj_di" bpmnElement="Flow_1igjccj">
+        <ns6:waypoint x="1648" y="510" />
+        <ns6:waypoint x="1810" y="510" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1iltq71_di" bpmnElement="Flow_1iltq71">
+        <ns6:waypoint x="2458" y="660" />
+        <ns6:waypoint x="2610" y="660" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1jnzhe8_di" bpmnElement="Flow_1jnzhe8">
+        <ns6:waypoint x="2540" y="330" />
+        <ns6:waypoint x="2540" y="298" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1k78jlg_di" bpmnElement="Flow_1k78jlg">
+        <ns6:waypoint x="1430" y="510" />
+        <ns6:waypoint x="1470" y="510" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1nmg70v_di" bpmnElement="Flow_1nmg70v">
+        <ns6:waypoint x="960" y="660" />
+        <ns6:waypoint x="1020" y="660" />
+        <ns6:waypoint x="1020" y="410" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1o2cfsb_di" bpmnElement="Flow_1o2cfsb">
+        <ns6:waypoint x="2050" y="510" />
+        <ns6:waypoint x="2090" y="510" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1t9br9y_di" bpmnElement="Flow_1t9br9y">
+        <ns6:waypoint x="1140" y="352" />
+        <ns6:waypoint x="1140" y="298" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="SF_Start_Order_to_Activity_1ib0k9l_di" bpmnElement="SF_Start_Order_to_Activity_1ib0k9l">
+        <ns6:waypoint x="668" y="370" />
+        <ns6:waypoint x="740" y="370" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="SF_Start_Request_to_Activity_03ldfzo_di" bpmnElement="SF_Start_Request_to_Activity_03ldfzo">
+        <ns6:waypoint x="358" y="370" />
+        <ns6:waypoint x="430" y="370" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0jnnjoh_di" bpmnElement="Flow_0jnnjoh">
+        <ns6:waypoint x="1630" y="492" />
+        <ns6:waypoint x="1630" y="370" />
+        <ns6:waypoint x="1660" y="370" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="1634" y="446" width="52" height="27" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1lz96ds_di" bpmnElement="Flow_1lz96ds">
+        <ns6:waypoint x="2440" y="642" />
+        <ns6:waypoint x="2440" y="370" />
+        <ns6:waypoint x="2490" y="370" />
+        <ns4:BPMNLabel>
+          <ns5:Bounds x="2383" y="596" width="54" height="27" />
+        </ns4:BPMNLabel>
+      </ns4:BPMNEdge>
+      <ns4:BPMNShape id="Participant_0vlrkr0_di" bpmnElement="Participant_0vlrkr0" isHorizontal="true">
+        <ns5:Bounds x="160" y="80" width="2970" height="120" />
+        <ns4:BPMNLabel />
+      </ns4:BPMNShape>
+      <ns4:BPMNEdge id="Flow_11lldsc_di" bpmnElement="Flow_11lldsc">
+        <ns6:waypoint x="340" y="168" />
+        <ns6:waypoint x="340" y="352" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1offbjk_di" bpmnElement="Flow_1offbjk">
+        <ns6:waypoint x="1020" y="330" />
+        <ns6:waypoint x="1020" y="170" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0rqinhi_di" bpmnElement="Flow_0rqinhi">
+        <ns6:waypoint x="480" y="330" />
+        <ns6:waypoint x="480" y="170" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0633zia_di" bpmnElement="Flow_0633zia">
+        <ns6:waypoint x="650" y="168" />
+        <ns6:waypoint x="650" y="350" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0ztaaw5_di" bpmnElement="Flow_0ztaaw5">
+        <ns6:waypoint x="1520" y="470" />
+        <ns6:waypoint x="1520" y="170" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_15ddujg_di" bpmnElement="Flow_15ddujg">
+        <ns6:waypoint x="2290" y="620" />
+        <ns6:waypoint x="2290" y="170" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1vhybhz_di" bpmnElement="Flow_1vhybhz">
+        <ns6:waypoint x="2800" y="330" />
+        <ns6:waypoint x="2800" y="170" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_0bpyr8m_di" bpmnElement="Flow_0bpyr8m">
+        <ns6:waypoint x="1260" y="168" />
+        <ns6:waypoint x="1260" y="330" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_07lqxm5_di" bpmnElement="Flow_07lqxm5">
+        <ns6:waypoint x="1860" y="168" />
+        <ns6:waypoint x="1860" y="470" />
+      </ns4:BPMNEdge>
+      <ns4:BPMNEdge id="Flow_1xgvgbx_di" bpmnElement="Flow_1xgvgbx">
+        <ns6:waypoint x="2660" y="168" />
+        <ns6:waypoint x="2660" y="620" />
+      </ns4:BPMNEdge>
+    </ns4:BPMNPlane>
+  </ns4:BPMNDiagram>
+</ns0:definitions>
